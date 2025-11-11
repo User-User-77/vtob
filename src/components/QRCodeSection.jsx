@@ -8,11 +8,11 @@ const QRCodeSection = () => {
 
   return (
     <div className="bg-white py-8 text-center">
-  <h2 className="w-full text-[1.55rem] sm:text-[2.8rem] font-extrabold text-gray-900 mb-10 leading-tight flex justify-between items-center whitespace-nowrap">
-  <span>Gota Vasan<span className="align-super text-[1.7rem] sm:text-[1.8rem] font-extrabold">...</span>
+  <h2 className="w-full text-[1.55rem] sm:text-[2.8rem] font-extrabold text-gray-900 mb-10 leading-tight flex justify-between items-center whitespace-nowrap pr-2 px-2">
+  <span>Gota Vasa<span className="align-super text-[1.7rem] sm:text-[1.8rem] font-extrabold">...</span>
 </span>
-  <span className="mx-0.5 text-[1.8rem] sm:text-[3rem]"><GoArrowRight /></span>
-  <span>Bopal App<span className="align-super text-[1.7rem] sm:text-[1.8rem] font-extrabold">...</span></span>
+  <span className="mx-0.5 text-[1.5rem] sm:text-[3rem]"><GoArrowRight /></span>
+  <span>Bopal Appr<span className="align-super text-[1.7rem] sm:text-[1.8rem] font-extrabold">...</span></span>
 </h2>
 
 

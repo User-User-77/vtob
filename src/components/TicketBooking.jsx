@@ -53,7 +53,7 @@ const TicketBooking = ({ onViewTicket }) => {
   const formatTime = (value) => String(value).padStart(2, '0')
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center">
+    <div className="min-h-screen bg-white flex flex-col items-center px-4 py-5">
       {/* Header */}
       <div className="w-full max-w-[380px] bg-white flex justify-between items-center px-6 py-4 shadow-sm">
         <button className="flex items-center justify-center w-8 h-8">
@@ -78,17 +78,17 @@ const TicketBooking = ({ onViewTicket }) => {
       </div>
 
       {/* Main light blue background area */}
-      <div className="w-full max-w-[380px] bg-[#D8F1FF] flex flex-col items-center pb-10">
+      <div className="w-full max-w-[380px] bg-[#D8F1FF] flex flex-col items-center pb-10 rounded-[14px]">
         {/* Top Ticket Section */}
         <div className="w-[90%] mt-6 rounded-2xl bg-[#D8F1FF] shadow-sm flex flex-col items-center text-center pb-5">
           <div className="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center p-2 mb-3 mt-3 bg-white">
             <img src={janmargLogo} alt="Janmarg" className="w-full h-full object-contain rounded-full" />
           </div>
            <h2 className="w-full text-[1.55rem] sm:text-[2.2rem] font-extrabold text-gray-900 mb-10 leading-tight flex justify-between items-center whitespace-nowrap">
-            <span>Gota Vasa<span className="align-super text-[1.7rem] sm:text-[1.5rem] font-extrabold">...</span>
+            <span>Gota Vasa<span className="align-super text-[1.5rem] sm:text-[1.5rem] font-extrabold">...</span>
           </span>
-            <span className="mx-0.5 text-[1.8rem] sm:text-[2.2rem]"><GoArrowRight /></span>
-            <span>Bopal Appr<span className="align-super text-[1.7rem] sm:text-[1.5rem] font-extrabold">...</span></span>
+            <span className="mx-1 text-[1rem] sm:text-[2.2rem]"><GoArrowRight /></span>
+            <span>Bopal Appr<span className="align-super text-[1.5rem] sm:text-[1.5rem] font-extrabold">...</span></span>
           </h2>
           <p className="text-sm text-gray-700 mt-1">AC · 1 Adult Ticket</p>
 
