@@ -8,27 +8,27 @@ const TimerSection = () => {
     const updateTimer = () => {
       const now = new Date()
       
-      // Set 7 PM and 10 PM for today in local time
-      const sevenPM = new Date(now)
-      sevenPM.setHours(19, 0, 0, 0) // 7 PM today
+      // Set 8:03 AM start time and 3 hours duration for today in local time
+      const startTime = new Date(now)
+      startTime.setHours(8, 3, 0, 0) // 8:03 AM today
 
-      const tenPM = new Date(now)
-      tenPM.setHours(22, 0, 0, 0) // 10 PM today
+      const endTime = new Date(startTime)
+      endTime.setHours(startTime.getHours() + 3, startTime.getMinutes(), 0, 0) // 3 hours after start (11:03 AM)
 
-      if (now < sevenPM) {
-        // Before 7 PM today - ticket not active yet
+      if (now < startTime) {
+        // Before 8:03 AM today - ticket not active yet
         setStatus('not-active')
         setTimeRemaining(null)
-      } else if (now >= sevenPM && now < tenPM) {
-        // Between 7 PM and 10 PM today - active countdown
+      } else if (now >= startTime && now < endTime) {
+        // Between 8:03 AM and 11:03 AM today - active countdown
         setStatus('active')
-        const diff = tenPM - now
+        const diff = endTime - now
         const hours = Math.floor(diff / (1000 * 60 * 60))
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
         const seconds = Math.floor((diff % (1000 * 60)) / 1000)
         setTimeRemaining({ hours, minutes, seconds })
       } else {
-        // After 10 PM today - ticket expired
+        // After 11:03 AM today (3 hours passed) - ticket expired
         setStatus('expired')
         setTimeRemaining(null)
       }

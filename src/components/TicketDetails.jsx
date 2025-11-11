@@ -15,13 +15,13 @@ const TicketDetails = () => {
     setOrderId(generateRandomId())
     setOrderItemId(generateRandomId())
 
-    // Set current date at 07:00 PM (format: "04 Nov 2025, 07:00 PM")
+    // Set current date at 08:03 AM (format: "04 Nov 2025, 08:03 AM")
     const today = new Date()
     const day = String(today.getDate()).padStart(2, '0')
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
     const month = monthNames[today.getMonth()]
     const year = today.getFullYear()
-    setIssuedOn(`${day} ${month} ${year}, 07:03 PM`)
+    setIssuedOn(`${day} ${month} ${year}, 08:03 AM`)
   }, [])
 
   const toggleExpand = () => {

@@ -18,18 +18,18 @@ const BRTSTicket = ({ onBack }) => {
     const updateTimer = () => {
       const now = new Date()
       
-      const sevenPM = new Date(now)
-      sevenPM.setHours(19, 0, 0, 0) // 7 PM today
+      const startTime = new Date(now)
+      startTime.setHours(8, 3, 0, 0) // 8:03 AM today
 
-      const tenPM = new Date(now)
-      tenPM.setHours(22, 0, 0, 0) // 10 PM today
+      const endTime = new Date(startTime)
+      endTime.setHours(startTime.getHours() + 3, startTime.getMinutes(), 0, 0) // 3 hours after start (11:03 AM)
 
-      if (now < sevenPM) {
+      if (now < startTime) {
         setStatus('not-active')
         setTimeRemaining(null)
-      } else if (now >= sevenPM && now < tenPM) {
+      } else if (now >= startTime && now < endTime) {
         setStatus('active')
-        const diff = tenPM - now
+        const diff = endTime - now
         const hours = Math.floor(diff / (1000 * 60 * 60))
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
         const seconds = Math.floor((diff % (1000 * 60)) / 1000)
@@ -59,7 +59,7 @@ const BRTSTicket = ({ onBack }) => {
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
     const month = monthNames[today.getMonth()]
     const year = today.getFullYear()
-    setIssuedOn(`${day} ${month} ${year}, 07:03 PM`)
+    setIssuedOn(`${day} ${month} ${year}, 08:03 AM`)
   }, [])
 
   const formatTime = (value) => {

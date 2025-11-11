@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import janmargLogo from '../assets/janmarglogo.jpg'
+import { GoArrowRight } from "react-icons/go";
 
 const TicketBooking = ({ onViewTicket }) => {
   const [timeRemaining, setTimeRemaining] = useState(null)
@@ -15,24 +16,25 @@ const TicketBooking = ({ onViewTicket }) => {
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
     const month = monthNames[today.getMonth()]
     const year = today.getFullYear()
-    setIssuedOn(`${day} ${month} ${year}, 07:03 PM`)
+    setIssuedOn(`${day} ${month} ${year}, 08:03 AM`)
 
     const generateRandomId = () => String(Math.floor(10000000000 + Math.random() * 90000000000))
     setOrderId(generateRandomId())
 
     const updateTimer = () => {
       const now = new Date()
-      const sevenPM = new Date(now)
-      sevenPM.setHours(19, 3, 0, 0)
-      const tenPM = new Date(now)
-      tenPM.setHours(22, 0, 0, 0)
+      const startTime = new Date(now)
+      startTime.setHours(8, 3, 0, 0) // 8:03 AM today
 
-      if (now < sevenPM) {
+      const endTime = new Date(startTime)
+      endTime.setHours(startTime.getHours() + 3, startTime.getMinutes(), 0, 0) // 3 hours after start (11:03 AM)
+
+      if (now < startTime) {
         setStatus('not-active')
         setTimeRemaining(null)
-      } else if (now >= sevenPM && now < tenPM) {
+      } else if (now >= startTime && now < endTime) {
         setStatus('active')
-        const diff = tenPM - now
+        const diff = endTime - now
         const hours = Math.floor(diff / (1000 * 60 * 60))
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
         const seconds = Math.floor((diff % (1000 * 60)) / 1000)
@@ -82,7 +84,12 @@ const TicketBooking = ({ onViewTicket }) => {
           <div className="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center p-2 mb-3 mt-3 bg-white">
             <img src={janmargLogo} alt="Janmarg" className="w-full h-full object-contain rounded-full" />
           </div>
-          <h2 className="text-lg font-bold text-gray-800">Bopal App → Gota Vasan</h2>
+           <h2 className="w-full text-[1.55rem] sm:text-[2.2rem] font-extrabold text-gray-900 mb-10 leading-tight flex justify-between items-center whitespace-nowrap">
+            <span>Gota Vasa<span className="align-super text-[1.7rem] sm:text-[1.5rem] font-extrabold">...</span>
+          </span>
+            <span className="mx-0.5 text-[1.8rem] sm:text-[2.2rem]"><GoArrowRight /></span>
+            <span>Bopal Appr<span className="align-super text-[1.7rem] sm:text-[1.5rem] font-extrabold">...</span></span>
+          </h2>
           <p className="text-sm text-gray-700 mt-1">AC · 1 Adult Ticket</p>
 
           <div className="flex flex-col items-center justify-center mt-4">
@@ -157,7 +164,7 @@ const TicketBooking = ({ onViewTicket }) => {
                 <path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
               </svg>
               <div>
-                <p className="text-sm font-semibold text-gray-800">5D-NV</p>
+                <p className="text-sm font-semibold text-gray-800">9D</p>
                 <p className="text-xs text-gray-500">Arriving in 6 mins</p>
               </div>
             </div>
@@ -166,7 +173,7 @@ const TicketBooking = ({ onViewTicket }) => {
                 <path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
               </svg>
               <div>
-                <p className="text-sm font-semibold text-gray-800">6D</p>
+                <p className="text-sm font-semibold text-gray-800">9U</p>
                 <p className="text-xs text-gray-500">Arriving in 8 mins</p>
               </div>
             </div>
